@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Enabled Product Design · bci</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#003082;--blue:#0050C8;--red:#E8232A;--green:#00875A;--yellow:#F5A623;--teal:#00A8C8;
+  --white:#FFFFFF;--bg:#F5F7FB;--bg2:#EBF0F9;--border:#DDE3F0;
+  --dark:#0A1633;--mid:#3D5080;--light:#7A8FB5;
+  --sh1:0 2px 8px rgba(0,48,130,.08);--sh2:0 4px 20px rgba(0,48,130,.12);--sh3:0 8px 40px rgba(0,48,130,.16);
+  --r1:8px;--r2:14px;--r3:20px;
+  --f:'Nunito Sans',system-ui,sans-serif
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--white);color:var(--dark);overflow-x:hidden}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;box-shadow:var(--sh1)}
+.nav-in{max-width:1200px;margin:0 auto;width:100%;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo-box{width:36px;height:36px;background:var(--navy);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-box span{font-size:13px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.logo-meta{font-size:.75rem;color:var(--mid);line-height:1.3}
+.logo-meta strong{display:block;font-size:.86rem;font-weight:800;color:var(--navy)}
+.nav-pills{display:flex;gap:.4rem}
+.pill{font-size:.7rem;font-weight:700;padding:.28rem .75rem;border-radius:100px;border:1.5px solid var(--border);color:var(--mid);cursor:pointer;transition:all .2s;background:var(--white)}
+.pill:hover,.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav-dots{display:flex;gap:.35rem}
+.nd{width:9px;height:9px;border-radius:2px}
+.nd:nth-child(2){border-radius:50%}
+.nd:nth-child(3){transform:rotate(45deg)}
+
+/* HERO */
+.hero{padding:100px 0 64px;background:var(--white);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:0;right:-180px;bottom:0;width:52%;background:linear-gradient(140deg,var(--bg) 0%,var(--bg2) 100%);clip-path:polygon(10% 0%,100% 0%,100% 100%,0% 100%);z-index:0}
+.hero-in{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,80,200,.08);border:1px solid rgba(0,80,200,.2);border-radius:100px;padding:.28rem .85rem;font-size:.68rem;font-weight:800;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.3rem;opacity:0;animation:fu .5s .1s ease forwards}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+h1{font-size:clamp(2.2rem,4.2vw,3.6rem);font-weight:900;line-height:1.07;letter-spacing:-.03em;color:var(--dark);margin-bottom:1.1rem;opacity:0;animation:fu .55s .22s ease forwards}
+h1 .bl{color:var(--blue)}
+.sub{font-size:.97rem;color:var(--mid);line-height:1.65;max-width:430px;margin-bottom:1.8rem;opacity:0;animation:fu .55s .34s ease forwards}
+.ctas{display:flex;gap:.75rem;flex-wrap:wrap;opacity:0;animation:fu .55s .44s ease forwards}
+.btn-p{background:var(--blue);color:#fff;padding:.7rem 1.5rem;border-radius:var(--r1);font-size:.86rem;font-weight:800;border:none;cursor:pointer;font-family:var(--f);transition:all .2s;box-shadow:0 4px 14px rgba(0,80,200,.28)}
+.btn-p:hover{background:var(--navy);transform:translateY(-1px)}
+.btn-o{background:#fff;color:var(--blue);padding:.7rem 1.3rem;border-radius:var(--r1);font-size:.86rem;font-weight:700;border:1.5px solid var(--blue);cursor:pointer;font-family:var(--f);transition:all .2s}
+.btn-o:hover{background:rgba(0,80,200,.05);transform:translateY(-1px)}
+.hero-dots{display:flex;gap:.4rem;margin-top:1.1rem;opacity:0;animation:fu .5s .6s ease forwards}
+.hero-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;opacity:0;animation:fu .6s .3s ease forwards}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:1.3rem 1.15rem;box-shadow:var(--sh1);transition:all .2s;position:relative;overflow:hidden}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc-b::before{background:var(--blue)}
+.sc-g::before{background:var(--green)}
+.sc-r::before{background:var(--red)}
+.sc-n::before{background:var(--navy)}
+.sc-v{font-size:2.1rem;font-weight:900;line-height:1;letter-spacing:-.04em;margin-bottom:.3rem}
+.sc-l{font-size:.76rem;color:var(--mid);line-height:1.4}
+.sc-s{font-size:.6rem;color:var(--light);margin-top:.4rem}
+
+/* SECTIONS */
+.sec{padding:72px 0}
+.sec.bg{background:var(--bg)}
+.sec.bg-navy{background:var(--navy)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 2rem}
+.eyebrow-sec{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
+.eyebrow-sec::before{content:'';width:16px;height:2px;background:var(--red)}
+.eyebrow-sec.lt{color:rgba(255,255,255,.65)}
+.eyebrow-sec.lt::before{background:rgba(255,255,255,.45)}
+h2{font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;color:var(--dark);margin-bottom:.7rem}
+h2.lt{color:#fff}
+h2 .ac{color:var(--blue)}
+.desc{font-size:.95rem;color:var(--mid);line-height:1.65;max-width:500px}
+
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh1)}
+.mc{background:var(--white);padding:1.7rem 1.4rem;transition:background .2s;position:relative}
+.mc:hover{background:var(--bg)}
+.mc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mc1::after{background:var(--blue)}.mc2::after{background:var(--green)}.mc3::after{background:var(--yellow)}.mc4::after{background:var(--red)}
+.mv{font-size:2.5rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:.35rem}
+.ml{font-size:.8rem;color:var(--mid);line-height:1.45}
+.ms{font-size:.6rem;color:var(--light);margin-top:.35rem}
+
+/* PROCESS */
+.ph-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem}
+.ph-nav{display:flex;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r1);overflow:hidden;box-shadow:var(--sh1)}
+.pn-btn{padding:.52rem 1rem;font-size:.76rem;font-weight:700;cursor:pointer;border:none;background:none;font-family:var(--f);color:var(--mid);display:flex;align-items:center;gap:.32rem;transition:all .22s;position:relative}
+.pn-btn:not(:last-child){border-right:1px solid var(--border)}
+.pn-btn:hover{background:var(--bg);color:var(--dark)}
+.pn-btn.on{background:var(--navy);color:#fff}
+.pn-n{font-size:.6rem;opacity:.5;font-weight:600}
+
+/* Progress */
+.pb-wrap{position:relative;height:4px;background:var(--border);border-radius:2px;margin-bottom:2rem}
+.pb-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .65s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px rgba(0,80,200,.3)}
+.pb-dots{position:absolute;top:-7px;left:0;right:0;display:flex;justify-content:space-between}
+.pbd{width:18px;height:18px;border-radius:50%;background:var(--white);border:2px solid var(--border);transition:all .3s;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:800;color:var(--light)}
+.pbd.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.pbd.on{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.4);box-shadow:0 0 0 4px rgba(0,48,130,.14)}
+
+/* Phase cards */
+.ph-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem}
+.phc{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);padding:1.3rem 1.1rem;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:var(--sh1);position:relative;overflow:hidden}
+.phc:hover{box-shadow:var(--sh2);transform:translateY(-3px);border-color:rgba(0,80,200,.22)}
+.phc.on{border-color:var(--navy);box-shadow:0 6px 28px rgba(0,48,130,.18);transform:translateY(-6px)}
+.ph-stripe{position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--r2) var(--r2) 0 0;transition:height .2s}
+.phc.on .ph-stripe{height:5px}
+.ph-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.85rem;margin-top:.2rem}
+.ph-n{font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--light);margin-bottom:.22rem}
+.ph-name{font-size:.98rem;font-weight:900;letter-spacing:-.01em;margin-bottom:.45rem}
+.ph-tag{font-size:.74rem;color:var(--mid);line-height:1.45;margin-bottom:.8rem}
+.ph-tools{display:flex;flex-wrap:wrap;gap:.25rem;margin-bottom:.75rem}
+.tt{font-size:.6rem;font-weight:700;padding:.17rem .42rem;border-radius:4px;background:var(--bg);border:1px solid var(--border);color:var(--mid)}
+.phc.on .tt{background:rgba(0,48,130,.06);border-color:rgba(0,48,130,.18);color:var(--navy)}
+.ph-gain{font-size:.72rem;font-weight:800;padding-top:.7rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.28rem}
+
+/* Detail panel */
+.dp{margin-top:1.4rem;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r3);box-shadow:var(--sh2);padding:1.8rem 2.2rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.2rem;opacity:0;transform:translateY(12px);transition:all .35s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.dp.vis{opacity:1;transform:translateY(0);pointer-events:auto}
+.dpt{font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem}
+.dpt::before{content:'';width:13px;height:2px;background:var(--red)}
+.dpi{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.6rem}
+.dpck{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:900;color:#fff;flex-shrink:0;margin-top:.12rem}
+.dptx{font-size:.82rem;color:var(--mid);line-height:1.5}
+.dptx strong{color:var(--dark);font-weight:700}
+.dpst{background:var(--bg);border:1px solid var(--border);border-radius:var(--r1);padding:.9rem;text-align:center;margin-bottom:.55rem}
+.dpsv{font-size:1.8rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.dpsl{font-size:.7rem;color:var(--mid);margin-top:.18rem}
+.bxb{background:rgba(232,35,42,.04);border:1px solid rgba(232,35,42,.14);border-radius:var(--r1);padding:.85rem;margin-bottom:.65rem}
+.bxb-l{font-size:.6rem;font-weight:800;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.28rem}
+.bxb-t{font-size:.79rem;color:var(--mid);line-height:1.5}
+.bxa{background:rgba(0,135,90,.04);border:1px solid rgba(0,135,90,.16);border-radius:var(--r1);padding:.85rem}
+.bxa-l{font-size:.6rem;font-weight:800;color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.28rem}
+.bxa-t{font-size:.79rem;color:var(--mid);line-height:1.5}
+
+/* Comparison */
+.cmp{display:grid;grid-template-columns:1fr 52px 1fr;align-items:stretch}
+.crd{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);padding:1.8rem;box-shadow:var(--sh1)}
+.crd.aft{border-color:rgba(0,135,90,.22);background:rgba(0,135,90,.02)}
+.cbadge{font-size:.63rem;font-weight:800;padding:.22rem .6rem;border-radius:100px;text-transform:uppercase;letter-spacing:.06em}
+.cb-b{background:rgba(232,35,42,.1);color:var(--red)}
+.cb-a{background:rgba(0,135,90,.1);color:var(--green)}
+.crow{display:flex;align-items:flex-start;gap:.6rem;padding:.65rem 0;border-bottom:1px solid var(--bg2)}
+.crow:last-child{border:none}
+.cico{font-size:.9rem;flex-shrink:0;margin-top:.06rem}
+.crow strong{display:block;font-size:.86rem;font-weight:700;color:var(--dark);margin-bottom:.18rem}
+.crow p{font-size:.8rem;color:var(--mid);line-height:1.45}
+.cvs{display:flex;align-items:center;justify-content:center;color:var(--light);font-size:.7rem;font-weight:800;letter-spacing:.06em;writing-mode:vertical-rl}
+
+/* Principles */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.pcard{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r2);padding:1.4rem;box-shadow:var(--sh1);transition:all .25s}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.pch{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.7rem}
+.pci{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.pcn{font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.14rem}
+.pctit{font-size:.93rem;font-weight:800;color:var(--dark)}
+.pcb{font-size:.81rem;color:var(--mid);line-height:1.6}
+
+/* CTA */
+.cta-sec{background:var(--navy);padding:72px 0}
+.cta-in{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+.cta-t h2{font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:900;color:#fff;letter-spacing:-.025em;line-height:1.1;margin-bottom:.55rem}
+.cta-t p{font-size:.92rem;color:rgba(255,255,255,.62);line-height:1.6;max-width:400px}
+.cta-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.bw{background:#fff;color:var(--navy);padding:.7rem 1.5rem;border-radius:var(--r1);font-size:.86rem;font-weight:800;border:none;cursor:pointer;font-family:var(--f);transition:all .2s}
+.bw:hover{background:var(--bg);transform:translateY(-1px)}
+.bwo{background:transparent;color:#fff;padding:.7rem 1.3rem;border-radius:var(--r1);font-size:.86rem;font-weight:700;border:1.5px solid rgba(255,255,255,.32);cursor:pointer;font-family:var(--f);transition:all .2s}
+.bwo:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.08)}
+
+/* Divider */
+.hr{height:1px;background:var(--border)}
+
+/* Animations */
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.6}}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.4,0,.2,1)}
+.rev.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:1000px){
+  .hero-in{grid-template-columns:1fr}
+  .hero::after{display:none}
+  .hero-stat-grid{grid-template-columns:1fr 1fr}
+  .ph-row{grid-template-columns:repeat(3,1fr)}
+  .dp{grid-template-columns:1fr 1fr}
+  .mg{grid-template-columns:1fr 1fr}
+  .cmp{grid-template-columns:1fr}
+  .cvs{writing-mode:horizontal-tb;padding:.6rem 0;text-align:center}
+}
+@media(max-width:640px){
+  .ph-row{grid-template-columns:1fr 1fr}
+  .dp{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .ph-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <div style="display:flex;align-items:center;gap:.7rem">
+      <div class="logo-box"><span>UX</span></div>
+      <div class="logo-meta"><strong>AI-Enabled Product Design</strong>Canales Digitales · Equipo UX · 2026</div>
+    </div>
+    <div class="nav-pills">
+      <span class="pill on" onclick="navTo('inicio', this)">Inicio</span>
+      <span class="pill" onclick="navTo('fases', this)">5 fases</span>
+      <span class="pill" onclick="navTo('cmp', this)">Comparación</span>
+      <span class="pill" onclick="navTo('adopcion', this)">Adopción</span>
+    </div>
+    <div class="nav-dots">
+      <div class="nd" style="background:#E8232A"></div>
+      <div class="nd" style="background:#00875A"></div>
+      <div class="nd" style="background:#F5A623"></div>
+      <div class="nd" style="background:#003082"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Head of UX · Canales Digitales bci · 2026</div>
+      <h1>El diseño que integra<br><span class="bl">inteligencia artificial</span><br>en cada fase del proceso</h1>
+      <p class="sub">Un Playbook para estructurar la adopción de IA en el rol UX — acelerando research, prototipado y entrega, con impacto directo en la velocidad y calidad de las experiencias digitales de bci.</p>
+      <div class="ctas">
+        <button class="btn-p" onclick="document.getElementById('proc').scrollIntoView({behavior:'smooth'})">Explorar el proceso →</button>
+        <button class="btn-o" onclick="document.getElementById('cmp').scrollIntoView({behavior:'smooth'})">Ver antes y después</button>
+      </div>
+      <div class="hero-dots">
+        <div class="nd" style="background:#E8232A;width:10px;height:10px"></div>
+        <div class="nd" style="background:#00875A;width:10px;height:10px;border-radius:50%"></div>
+        <div class="nd" style="background:#F5A623;width:10px;height:10px;transform:rotate(45deg)"></div>
+        <div class="nd" style="background:#003082;width:10px;height:10px"></div>
+      </div>
+    </div>
+    <div class="hero-stat-grid">
+      <div class="sc sc-b">
+        <div class="sc-v" style="color:var(--blue)" data-target="47" data-suf="%">47%</div>
+        <div class="sc-l">más productivos los equipos UX que adoptan IA de forma estructurada en su proceso</div>
+        <div class="sc-s">Bain & Company Survey 2024</div>
+      </div>
+      <div class="sc sc-g">
+        <div class="sc-v" style="color:var(--green)" data-target="40" data-suf="%">40%</div>
+        <div class="sc-l">más rápido en shipping de features cuando el rol UX integra IA en cada fase</div>
+        <div class="sc-s">AI UI Tools Report 2025</div>
+      </div>
+      <div class="sc sc-r">
+        <div class="sc-v" style="color:var(--red)">$3.70</div>
+        <div class="sc-l">de valor generado por cada dólar invertido en herramientas IA para equipos de diseño</div>
+        <div class="sc-s">BCG AI Report 2024</div>
+      </div>
+      <div class="sc sc-n">
+        <div class="sc-v" style="color:var(--navy)">415%</div>
+        <div class="sc-l">ROI a 3 años en organizaciones que estructuran el insight UX con IA</div>
+        <div class="sc-s">UserTesting ROI Study 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- METRICS -->
+<section class="sec bg rev" style="padding:52px 0">
+  <div class="wrap">
+    <div class="mg">
+      <div class="mc mc1">
+        <div class="mv" style="color:var(--blue)" data-target="75" data-suf="%">75%</div>
+        <div class="ml">menos tiempo en síntesis de research cuando el UX usa IA para procesar entrevistas</div>
+        <div class="ms">Nielsen Norman Group · AI in UX Research 2024</div>
+      </div>
+      <div class="mc mc2">
+        <div class="mv" style="color:var(--green)">5x</div>
+        <div class="ml">más variantes de diseño exploradas por sprint cuando el flujo incluye generación asistida por IA</div>
+        <div class="ms">BCG Design Study 2024</div>
+      </div>
+      <div class="mc mc3">
+        <div class="mv" style="color:var(--yellow);font-size:2rem">$340B</div>
+        <div class="ml">en valor disponible para la banca global con adopción de IA en experiencia de cliente</div>
+        <div class="ms">McKinsey Global Banking Review 2025</div>
+      </div>
+      <div class="mc mc4">
+        <div class="mv" style="color:var(--red)" data-target="67" data-suf="%">67%</div>
+        <div class="ml">de clientes bancarios espera experiencias personalizadas — y cambia de banco si no las recibe</div>
+        <div class="ms">Salesforce Financial Services 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- PROCESS -->
+<section class="sec" id="proc">
+  <div class="wrap">
+    <div id="fases" style="position:relative;top:-80px;visibility:hidden"></div>
+    <div class="ph-hdr rev">
+      <div>
+        <div class="eyebrow-sec">El proceso</div>
+        <h2>5 fases. IA en cada una.<br><span class="ac">Un equipo más potente.</span></h2>
+        <p class="desc">Cada fase del proceso de diseño se potencia con inteligencia artificial. El diseñador mantiene el criterio estratégico — la IA acelera, sugiere y sintetiza.</p>
+      </div>
+      <div class="ph-nav" id="phnav">
+        <button class="pn-btn on" data-i="0"><span class="pn-n">01</span>Discover</button>
+        <button class="pn-btn" data-i="1"><span class="pn-n">02</span>Define</button>
+        <button class="pn-btn" data-i="2"><span class="pn-n">03</span>Design</button>
+        <button class="pn-btn" data-i="3"><span class="pn-n">04</span>Validate</button>
+        <button class="pn-btn" data-i="4"><span class="pn-n">05</span>Deliver</button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="pb-wrap rev">
+      <div class="pb-fill" id="pbf" style="width:10%"></div>
+      <div class="pb-dots">
+        <div class="pbd on" onclick="sel(0)">1</div>
+        <div class="pbd" onclick="sel(1)">2</div>
+        <div class="pbd" onclick="sel(2)">3</div>
+        <div class="pbd" onclick="sel(3)">4</div>
+        <div class="pbd" onclick="sel(4)">5</div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="ph-row rev" id="phr" data-section="fases">
+      <div class="phc on" data-i="0" onclick="sel(0)">
+        <div class="ph-stripe" style="background:var(--blue)"></div>
+        <div class="ph-ico" style="background:rgba(0,80,200,.08)">🔍</div>
+        <div class="ph-n">Fase 01</div>
+        <div class="ph-name" style="color:var(--blue)">Discover</div>
+        <div class="ph-tag">Entender el problema antes de diseñar la solución.</div>
+        <div class="ph-tools"><span class="tt">Claude AI</span><span class="tt">Dovetail AI</span><span class="tt">NLP</span></div>
+        <div class="ph-gain" style="color:var(--blue)">↓ −75% tiempo síntesis</div>
+      </div>
+      <div class="phc" data-i="1" onclick="sel(1)">
+        <div class="ph-stripe" style="background:var(--green)"></div>
+        <div class="ph-ico" style="background:rgba(0,135,90,.08)">🎯</div>
+        <div class="ph-n">Fase 02</div>
+        <div class="ph-name" style="color:var(--green)">Define</div>
+        <div class="ph-tag">Convertir insights en decisiones estratégicas.</div>
+        <div class="ph-tools"><span class="tt">Notion AI</span><span class="tt">Miro AI</span><span class="tt">GPT</span></div>
+        <div class="ph-gain" style="color:var(--green)">↑ Foco en lo que importa</div>
+      </div>
+      <div class="phc" data-i="2" onclick="sel(2)">
+        <div class="ph-stripe" style="background:var(--yellow)"></div>
+        <div class="ph-ico" style="background:rgba(245,166,35,.10)">⚡</div>
+        <div class="ph-n">Fase 03</div>
+        <div class="ph-name" style="color:var(--yellow)">Design</div>
+        <div class="ph-tag">Diseñar variantes a velocidad IA.</div>
+        <div class="ph-tools"><span class="tt">Figma AI</span><span class="tt">Galileo</span><span class="tt">UX Pilot</span></div>
+        <div class="ph-gain" style="color:var(--yellow)">↓ −85% tiempo variantes</div>
+      </div>
+      <div class="phc" data-i="3" onclick="sel(3)">
+        <div class="ph-stripe" style="background:var(--red)"></div>
+        <div class="ph-ico" style="background:rgba(232,35,42,.08)">📊</div>
+        <div class="ph-n">Fase 04</div>
+        <div class="ph-name" style="color:var(--red)">Validate</div>
+        <div class="ph-tag">Medir y aprender con evidencia real.</div>
+        <div class="ph-tools"><span class="tt">Mixpanel</span><span class="tt">Hotjar AI</span><span class="tt">A/B IA</span></div>
+        <div class="ph-gain" style="color:var(--red)">↑ 3x más experimentos</div>
+      </div>
+      <div class="phc" data-i="4" onclick="sel(4)">
+        <div class="ph-stripe" style="background:var(--teal)"></div>
+        <div class="ph-ico" style="background:rgba(0,168,200,.08)">🚀</div>
+        <div class="ph-n">Fase 05</div>
+        <div class="ph-name" style="color:var(--teal)">Deliver</div>
+        <div class="ph-tag">Entregar con velocidad y sin fricciones.</div>
+        <div class="ph-tools"><span class="tt">Figma AI</span><span class="tt">Zeroheight</span><span class="tt">GitHub</span></div>
+        <div class="ph-gain" style="color:var(--teal)">↓ −40% reuniones handoff</div>
+      </div>
+    </div>
+
+    <!-- Detail panel -->
+    <div class="dp" id="dp"></div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- BEFORE/AFTER -->
+<section class="sec bg" id="cmp">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:2.2rem">
+      <div class="eyebrow-sec">Antes y después</div>
+      <h2>El mismo equipo.<br><span class="ac">Un impacto completamente distinto.</span></h2>
+    </div>
+    <div class="cmp rev">
+      <div class="crd">
+        <div style="margin-bottom:1.4rem"><span class="cbadge cb-b">❌ Sin proceso IA estructurado</span></div>
+        <div class="crow"><span class="cico">⏳</span><div><strong>Research que tarda semanas</strong><p>La síntesis de entrevistas se hace manualmente. Entre sprint y sprint, hay poco tiempo para investigar con la profundidad que el producto necesita.</p></div></div>
+        <div class="crow"><span class="cico">🔁</span><div><strong>Pocas variantes por iteración</strong><p>Explorar opciones de diseño toma horas. El equipo llega al squad con 1 o 2 propuestas en lugar de un rango real de alternativas comparables.</p></div></div>
+        <div class="crow"><span class="cico">🔧</span><div><strong>Alta dependencia de desarrollo para prototipar</strong><p>Validar una idea requiere involucrar al equipo técnico, lo que frena la exploración temprana y encarece el costo del error.</p></div></div>
+        <div class="crow"><span class="cico">📉</span><div><strong>Difícil demostrar impacto al negocio</strong><p>Sin métricas de proceso, el equipo UX no puede mostrar cuánto tiempo ahorra ni qué impacto tiene el diseño en los KPIs del producto.</p></div></div>
+        <div class="crow"><span class="cico">💬</span><div><strong>Conocimiento que no se escala</strong><p>Los aprendizajes de cada sprint quedan en el equipo que los generó. No hay un flujo que comparta insights entre proyectos y acelere la toma de decisiones colectiva.</p></div></div>
+      </div>
+      <div class="cvs">vs</div>
+      <div class="crd aft">
+        <div style="margin-bottom:1.4rem"><span class="cbadge cb-a">✅ Con Playbook IA en el rol UX</span></div>
+        <div class="crow"><span class="cico">⚡</span><div><strong>Research sintetizado en horas</strong><p>La IA procesa entrevistas, detecta patrones y genera insights accionables antes de que empiece el próximo sprint. El UX llega con evidencia, no con supuestos.</p></div></div>
+        <div class="crow"><span class="cico">✨</span><div><strong>5+ variantes exploradas por iteración</strong><p>La generación asistida permite comparar más opciones en menos tiempo. El equipo elige con criterio, no por descarte.</p></div></div>
+        <div class="crow"><span class="cico">🤝</span><div><strong>Prototipos sin esperar al equipo de desarrollo</strong><p>El UX valida ideas en alta fidelidad dentro del sprint, antes de involucrar a tecnología. Menos reuniones, más certeza al momento de construir.</p></div></div>
+        <div class="crow"><span class="cico">📈</span><div><strong>Impacto medible para presentar al negocio</strong><p>Cada sprint tiene métricas de proceso: tiempo de research, variantes generadas, velocidad de handoff. El diseño se vuelve visible y justificable.</p></div></div>
+        <div class="crow"><span class="cico">🧠</span><div><strong>Aprendizajes que se escalan entre equipos</strong><p>Un flujo común permite que los insights de un equipo alimenten a otros. El conocimiento deja de vivir en silos y empieza a construir ventaja colectiva.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- PRINCIPLES -->
+<section class="sec" id="adopcion">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:2.2rem">
+      <div class="eyebrow-sec">Adopción sostenible</div>
+      <h2>La IA evoluciona cada 6 meses.<br><span class="ac">¿Cómo no quedarse atrás?</span></h2>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rev d1">
+        <div class="pch"><div class="pci" style="background:rgba(0,80,200,.08)">🎯</div><div><div class="pcn" style="color:var(--blue)">Principio 01</div><div class="pctit">Apostar a capacidades, no a herramientas</div></div></div>
+        <p class="pcb">Las herramientas de IA cambian cada 6 meses. Lo que permanece es la capacidad del UX de sintetizar research rápido, prototipar con evidencia y comunicar impacto al negocio. El Playbook forma esas habilidades, no dependencias de software específico.</p>
+      </div>
+      <div class="pcard rev d2">
+        <div class="pch"><div class="pci" style="background:rgba(0,135,90,.08)">🔄</div><div><div class="pcn" style="color:var(--green)">Principio 02</div><div class="pctit">Revisión trimestral del stack IA</div></div></div>
+        <p class="pcb">Cada 3 meses el equipo evalúa: ¿qué herramientas funcionaron? ¿hay algo que lo supere? Dos horas de revisión colectiva pueden evitar meses de rezago frente a equipos de diseño que actualizan su flujo de trabajo de forma continua.</p>
+      </div>
+      <div class="pcard rev d1">
+        <div class="pch"><div class="pci" style="background:rgba(245,166,35,.10)">🧪</div><div><div class="pcn" style="color:var(--yellow)">Principio 03</div><div class="pctit">Pilotar primero, escalar después</div></div></div>
+        <p class="pcb">Ante cada herramienta nueva: un diseñador la prueba dos semanas en un proyecto real, comparte los aprendizajes y el equipo decide si la adopta. Así la adopción no paraliza a todos — avanza en base a evidencia propia, no a promesas del mercado.</p>
+      </div>
+      <div class="pcard rev d2">
+        <div class="pch"><div class="pci" style="background:rgba(232,35,42,.08)">🧭</div><div><div class="pcn" style="color:var(--red)">Principio 04</div><div class="pctit">La IA cambia, el criterio no</div></div></div>
+        <p class="pcb">Lo que ningún modelo reemplaza: entender al usuario, decidir qué problema resolver y ser responsable del impacto en el negocio. Ese criterio es la ventaja competitiva real del equipo UX — la IA lo amplifica, no lo sustituye.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="cta-final">
+  <div class="cta-in">
+    <div class="cta-t rev">
+      <div class="eyebrow-sec lt">El momento es ahora</div>
+      <h2 style="color:#fff;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:900;letter-spacing:-.025em;line-height:1.1;margin-bottom:.55rem">El banco que diseña<br>con IA hoy, lidera mañana.</h2>
+      <p style="font-size:.92rem;color:rgba(255,255,255,.62);line-height:1.6;max-width:400px">La brecha de experiencia entre bci y los nuevos competidores se cierra con diseño inteligente, no solo con tecnología.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── MODAL: BACKLOG Q1 ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-backlog" onclick="closeModal('modal-backlog')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-backlog')">✕</button>
+
+    <div class="modal-eyebrow">📋 Backlog Q1 · Decisión estratégica</div>
+    <h3 class="modal-title">¿Qué estamos aprobando<br>y qué pasa si esperamos?</h3>
+
+    <div class="modal-alert">
+      <div class="modal-alert-icon">⚠</div>
+      <div>
+        <div class="modal-alert-title">El costo de seguir sin proceso estructurado</div>
+        <div class="modal-alert-body">El problema no es la tecnología ni el talento — es que cada persona usa la IA de forma distinta, sin flujo común, sin aprendizajes compartidos y sin métricas que demuestren el impacto al negocio. Cada mes sin Playbook es otro mes en que ese potencial no se escala.</div>
+      </div>
+    </div>
+
+    <div class="modal-grid3">
+      <div class="modal-stat-card" style="border-top-color:var(--blue)">
+        <div class="modal-stat-val" style="color:var(--blue)">USD 400–800</div>
+        <div class="modal-stat-label">inversión mensual estimada en licencias IA para un equipo piloto de diseño</div>
+        <div class="modal-stat-sub">Referencia de mercado · herramientas IA para UX 2025</div>
+      </div>
+      <div class="modal-stat-card" style="border-top-color:var(--green)">
+        <div class="modal-stat-val" style="color:var(--green)">415%</div>
+        <div class="modal-stat-label">ROI proyectado a 3 años con plataformas de insight UX con proceso estructurado</div>
+        <div class="modal-stat-sub">UserTesting ROI Study 2025</div>
+      </div>
+      <div class="modal-stat-card" style="border-top-color:var(--red)">
+        <div class="modal-stat-val" style="color:var(--red)">30 días</div>
+        <div class="modal-stat-label">para tener los primeros quick wins con datos reales de impacto del rol UX</div>
+        <div class="modal-stat-sub">Sin dependencias de desarrollo</div>
+      </div>
+    </div>
+
+    <div class="modal-section-title">Los 3 quick wins del Q1</div>
+    <div class="modal-qw-list">
+      <div class="modal-qw">
+        <div class="modal-qw-num" style="background:var(--blue)">W1</div>
+        <div>
+          <div class="modal-qw-title">IA para síntesis de research dentro del sprint <span class="modal-qw-badge" style="background:rgba(0,135,90,.1);color:var(--green)">Semana 1–2</span></div>
+          <div class="modal-qw-body">Tomar entrevistas de usuario recientes → procesarlas con herramientas IA de síntesis → comparar con el proceso manual y medir el tiempo ahorrado. <strong>Output: el UX libera tiempo para mayor profundidad estratégica dentro del sprint.</strong></div>
+        </div>
+      </div>
+      <div class="modal-qw">
+        <div class="modal-qw-num" style="background:var(--yellow)">W2</div>
+        <div>
+          <div class="modal-qw-title">Generación de variantes de diseño asistida por IA <span class="modal-qw-badge" style="background:rgba(245,166,35,.1);color:var(--yellow)">Semana 2–3</span></div>
+          <div class="modal-qw-body">Elegir un flujo o componente real → usar IA para generar múltiples variantes → presentar al squad para decisión. <strong>Output: el equipo explora más opciones en menos tiempo, con mejor criterio de selección.</strong></div>
+        </div>
+      </div>
+      <div class="modal-qw">
+        <div class="modal-qw-num" style="background:var(--green)">W3</div>
+        <div>
+          <div class="modal-qw-title">Métricas de proceso para demostrar impacto al negocio <span class="modal-qw-badge" style="background:rgba(0,135,90,.1);color:var(--green)">Semana 3–4</span></div>
+          <div class="modal-qw-body">Documentar tiempo de research, variantes generadas y velocidad de handoff antes y después de IA. <strong>Output: primer reporte concreto del impacto del diseño en KPIs de velocidad y calidad.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-footer-text">Lo que se necesita para aprobar: <strong>equipo piloto · presupuesto de herramientas · un responsable del proceso</strong></div>
+      <button class="modal-cta-btn" onclick="closeModal('modal-backlog')">Entendido — aprobamos el piloto ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: SEMANA 1 ───────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-semana1" onclick="closeModal('modal-semana1')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('modal-semana1')">✕</button>
+
+    <div class="modal-eyebrow">🚀 Plan de arranque · Semana 1</div>
+    <h3 class="modal-title">Exactamente qué pasa<br>en los primeros 7 días</h3>
+
+    <div class="modal-alert" style="background:rgba(0,80,200,.06);border-color:rgba(0,80,200,.18)">
+      <div class="modal-alert-icon" style="background:rgba(0,80,200,.12);color:var(--blue)">👥</div>
+      <div>
+        <div class="modal-alert-title" style="color:var(--blue)">El nuevo rol se activa dentro de la estructura actual</div>
+        <div class="modal-alert-body">No es contratar, no es reorganizar. El AI-Enabled Designer es el mismo UX con un flujo claro de cuándo y cómo usar IA en cada fase del proceso — research, diseño, validación y entrega. Se pilota en un equipo acotado y si funciona, se escala.</div>
+      </div>
+    </div>
+
+    <div class="modal-section-title">Plan día a día — Semana 1 · Equipo piloto</div>
+    <div class="modal-days">
+      <div class="modal-day">
+        <div class="modal-day-label" style="background:var(--navy)">Lunes</div>
+        <div class="modal-day-content">
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--blue)"></span><span>Activar y configurar las herramientas IA seleccionadas para el equipo piloto</span></div>
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--blue)"></span><span>Identificar las entrevistas de usuario más recientes disponibles para procesar</span></div>
+        </div>
+      </div>
+      <div class="modal-day">
+        <div class="modal-day-label" style="background:var(--blue)">Martes</div>
+        <div class="modal-day-content">
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--blue)"></span><span>Workshop de 2 horas: flujo IA aplicado al rol UX — research, prototipado y handoff</span></div>
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--blue)"></span><span>Primera síntesis con IA de entrevistas reales del proyecto en curso</span></div>
+        </div>
+      </div>
+      <div class="modal-day">
+        <div class="modal-day-label" style="background:var(--green)">Miércoles</div>
+        <div class="modal-day-content">
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--green)"></span><span>Comparar síntesis IA vs. proceso manual — medir tiempo ahorrado y calidad de insights</span></div>
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--green)"></span><span>Generar variantes de diseño de un flujo real con asistencia de IA</span></div>
+        </div>
+      </div>
+      <div class="modal-day">
+        <div class="modal-day-label" style="background:var(--yellow)">Jueves</div>
+        <div class="modal-day-content">
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--yellow)"></span><span>Presentar variantes al squad para validación — evaluar calidad y coherencia con el producto</span></div>
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--yellow)"></span><span>Documentar tiempos, hallazgos y bloqueos del proceso con IA</span></div>
+        </div>
+      </div>
+      <div class="modal-day">
+        <div class="modal-day-label" style="background:var(--red)">Viernes</div>
+        <div class="modal-day-content">
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--red)"></span><span>Demo interna de 20 min — qué funcionó, qué no, qué se escala al resto del equipo</span></div>
+          <div class="modal-day-item"><span class="modal-day-dot" style="background:var(--red)"></span><span><strong>Reporte semana 1: tiempo ahorrado, calidad del output, próximos pasos</strong></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-deliverable">
+      <div style="font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.4rem">✓ Entregable al final de la semana 1</div>
+      <div style="font-size:.92rem;color:var(--dark);font-weight:600">Síntesis IA de entrevistas reales · Variantes de diseño generadas · Flujo por fase documentado · Reporte de impacto para el negocio</div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-footer-text">Sin reorganización · Sin nuevas contrataciones · Solo estructura y proceso sobre lo que el equipo ya tiene</div>
+      <button class="modal-cta-btn" style="background:var(--green)" onclick="closeModal('modal-semana1')">Agendemos el lunes ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL STYLES ──────────────────────────────────────────────────────── -->
+<style>
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,22,51,.65);backdrop-filter:blur(4px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto;}
+.modal-box{
+  background:var(--white);border-radius:20px;box-shadow:0 24px 80px rgba(0,48,130,.22);
+  width:100%;max-width:720px;max-height:90vh;overflow-y:auto;
+  padding:2.2rem 2.4rem;position:relative;
+  transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+.modal-close{
+  position:absolute;top:1.2rem;right:1.4rem;
+  background:var(--bg);border:1px solid var(--border);border-radius:50%;
+  width:32px;height:32px;font-size:.85rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--mid);transition:all .2s;font-family:var(--f);
+}
+.modal-close:hover{background:var(--border);color:var(--dark);}
+.modal-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.6rem;}
+.modal-title{font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;color:var(--dark);margin-bottom:1.4rem;}
+
+.modal-alert{
+  display:flex;gap:.9rem;align-items:flex-start;
+  background:rgba(232,35,42,.05);border:1px solid rgba(232,35,42,.18);
+  border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.4rem;
+}
+.modal-alert-icon{
+  width:34px;height:34px;background:rgba(232,35,42,.1);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;color:var(--red);
+}
+.modal-alert-title{font-size:.85rem;font-weight:800;color:var(--red);margin-bottom:.28rem;}
+.modal-alert-body{font-size:.8rem;color:var(--mid);line-height:1.5;}
+
+.modal-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem;}
+.modal-stat-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  padding:1rem .9rem;border-top:3px solid;
+}
+.modal-stat-val{font-size:1.6rem;font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:.3rem;}
+.modal-stat-label{font-size:.76rem;color:var(--mid);line-height:1.4;margin-bottom:.3rem;}
+.modal-stat-sub{font-size:.62rem;color:var(--light);}
+
+.modal-section-title{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem;}
+.modal-section-title::before{content:'';width:14px;height:2px;background:var(--red);}
+
+.modal-qw-list{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem;}
+.modal-qw{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;}
+.modal-qw-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#fff;flex-shrink:0;}
+.modal-qw-title{font-size:.86rem;font-weight:800;color:var(--dark);margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.modal-qw-badge{font-size:.62rem;font-weight:700;padding:.15rem .5rem;border-radius:100px;}
+.modal-qw-body{font-size:.8rem;color:var(--mid);line-height:1.5;}
+
+.modal-days{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.4rem;}
+.modal-day{display:grid;grid-template-columns:80px 1fr;gap:.8rem;align-items:start;}
+.modal-day-label{font-size:.72rem;font-weight:800;color:#fff;padding:.35rem .5rem;border-radius:6px;text-align:center;margin-top:.1rem;}
+.modal-day-content{display:flex;flex-direction:column;gap:.35rem;}
+.modal-day-item{display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;color:var(--mid);line-height:1.45;}
+.modal-day-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:.38rem;}
+
+.modal-deliverable{
+  background:rgba(0,135,90,.05);border:1px solid rgba(0,135,90,.2);
+  border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.4rem;
+}
+
+.modal-footer{border-top:1px solid var(--border);padding-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.modal-footer-text{font-size:.78rem;color:var(--mid);line-height:1.5;max-width:340px;}
+.modal-cta-btn{
+  background:var(--navy);color:#fff;padding:.7rem 1.4rem;border-radius:var(--r1);
+  font-size:.85rem;font-weight:800;border:none;cursor:pointer;font-family:var(--f);
+  transition:all .2s;white-space:nowrap;
+}
+.modal-cta-btn:hover{opacity:.88;transform:translateY(-1px);}
+
+@media(max-width:600px){
+  .modal-grid3{grid-template-columns:1fr;}
+  .modal-box{padding:1.5rem 1.3rem;}
+  .modal-day{grid-template-columns:64px 1fr;}
+}
+</style>
+
+<script>
+// Modal functions
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+const PH = [
+  {
+    c:'#0050C8',
+    act:['Análisis automático de entrevistas con NLP','Clustering de patrones de comportamiento','Generación de árbol de problemas','Síntesis de datos cuantitativos y cualitativos'],
+    tools:['Claude AI','Dovetail AI','NLP Analytics','UserBit'],
+    out:['Mapa de insights priorizado','User journey anotado con hallazgos','Hypotheses board listo para definición'],
+    pain:'2–3 semanas de síntesis manual. Entrevistas transcritas a mano, insights subjetivos difíciles de priorizar.',
+    ai:'IA analiza las 50 entrevistas y genera patrones, clusters de comportamiento e insights accionables en 2–3 horas.',
+    st:[{v:'−75%',l:'tiempo síntesis'},{v:'10x',l:'entrevistas/sprint'}], pct:10
+  },
+  {
+    c:'#00875A',
+    act:['Scoring automático de oportunidades por impacto','Generación de HMW estructurados','Hipótesis con criterios de éxito medibles','Brief de diseño asistido con contexto de negocio'],
+    tools:['Notion AI','Miro AI','FigJam AI','ChatGPT'],
+    out:['Product brief validado con stakeholders','Hipótesis priorizadas con KPIs','Criterios de éxito cuantificados'],
+    pain:'Workshops largos, decisiones por consenso, difícil priorizar con datos concretos y criterios objetivos.',
+    ai:'IA genera scoring de oportunidades, propone HMW estructurados y sugiere hipótesis testeables en minutos.',
+    st:[{v:'−60%',l:'tiempo workshops'},{v:'3x',l:'opciones evaluadas'}], pct:27.5
+  },
+  {
+    c:'#F5A623',
+    act:['Generación automática de variantes UI en Figma','Propuestas de microcopy en tono de marca bci','Layout suggestions basadas en UX patterns bancarios','Prototipado de alta fidelidad acelerado'],
+    tools:['Figma AI','Galileo AI','UX Pilot','Magician'],
+    out:['5+ variantes de diseño para testeo','Prototipo interactivo funcional','Design tokens y componentes documentados'],
+    pain:'Cada variante toma horas. Un par de opciones por sprint. Microcopy escrito manualmente sin datos de uso.',
+    ai:'Copilot genera 5 variantes en minutos. El diseñador elige, refina y testea 3x más opciones en el mismo tiempo.',
+    st:[{v:'−85%',l:'tiempo variantes'},{v:'5+',l:'variantes/sesión'}], pct:47.5
+  },
+  {
+    c:'#E8232A',
+    act:['Análisis automático de grabaciones de sesión','Predicción de problemas de usabilidad pre-lanzamiento','Test A/B configurado y analizado con IA','Heatmaps interpretativos automatizados'],
+    tools:['Mixpanel+AI','Hotjar AI','UserTesting AI','Optimizely'],
+    out:['Reporte de usabilidad con recomendaciones','A/B test con resultados estadísticos','Backlog de mejoras por impacto'],
+    pain:'Test A/B setup en 2 semanas. Análisis de sesiones manual. Difícil saber qué cambiar con certeza estadística.',
+    ai:'IA predice usabilidad, analiza grabaciones automáticamente y sugiere qué cambiar con datos — antes de lanzar.',
+    st:[{v:'3x',l:'experimentos/mes'},{v:'−70%',l:'tiempo análisis'}], pct:67.5
+  },
+  {
+    c:'#00A8C8',
+    act:['Generación automática de specs para desarrollo','QA de consistencia con el design system bci','Documentación de componentes asistida','Monitoreo post-lanzamiento con alertas IA'],
+    tools:['Figma AI','Zeroheight','Storybook','GitHub Copilot'],
+    out:['Handoff completo sin ambigüedad','Componentes en design system bci','Dashboard de métricas activo'],
+    pain:'Specs incompletas, reuniones de alineación constantes, inconsistencias detectadas tarde en desarrollo.',
+    ai:'IA genera specs detalladas, detecta inconsistencias con el DS y mantiene documentación siempre actualizada.',
+    st:[{v:'−40%',l:'reuniones handoff'},{v:'2x',l:'velocidad entrega'}], pct:90
+  }
+];
+
+let cur=0, timer;
+
+function sel(i){
+  cur=i; const ph=PH[i];
+  document.querySelectorAll('.phc').forEach((c,j)=>c.classList.toggle('on',j===i));
+  document.querySelectorAll('.pn-btn').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('.pbd').forEach((d,j)=>{
+    d.classList.remove('on','done');
+    if(j<i)d.classList.add('done');
+    if(j===i)d.classList.add('on');
+  });
+  document.getElementById('pbf').style.width=ph.pct+'%';
+  const dp=document.getElementById('dp');
+  dp.classList.remove('vis');
+  setTimeout(()=>{
+    dp.style.borderTopColor=ph.c;
+    dp.style.borderTopWidth='4px';
+    dp.style.borderTopStyle='solid';
+    dp.innerHTML=`
+      <div>
+        <div class="dpt" style="color:${ph.c}">Actividades con IA</div>
+        ${ph.act.map(a=>`<div class="dpi"><div class="dpck" style="background:${ph.c}">✓</div><div class="dptx">${a}</div></div>`).join('')}
+        <div class="dpt" style="color:${ph.c};margin-top:1rem">Herramientas</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.3rem">${ph.tools.map(t=>`<span style="font-size:.68rem;font-weight:700;padding:.2rem .5rem;border-radius:5px;background:${ph.c}15;border:1.5px solid ${ph.c}30;color:${ph.c}">${t}</span>`).join('')}</div>
+      </div>
+      <div>
+        <div class="dpt" style="color:${ph.c}">Outputs esperados</div>
+        ${ph.out.map(o=>`<div class="dpi"><div class="dpck" style="background:var(--navy)">→</div><div class="dptx"><strong>${o}</strong></div></div>`).join('')}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.1rem">
+          ${ph.st.map(s=>`<div class="dpst"><div class="dpsv" style="color:${ph.c}">${s.v}</div><div class="dpsl">${s.l}</div></div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="dpt" style="color:${ph.c}">Impacto vs. hoy</div>
+        <div class="bxb"><div class="bxb-l">⚠ El problema hoy</div><div class="bxb-t">${ph.pain}</div></div>
+        <div class="bxa"><div class="bxa-l">✓ Con IA</div><div class="bxa-t">${ph.ai}</div></div>
+      </div>
+    `;
+    dp.classList.add('vis');
+  },160);
+}
+
+document.querySelectorAll('.pn-btn').forEach(b=>{
+  b.addEventListener('click',()=>{clearInterval(timer);sel(parseInt(b.dataset.i));});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){clearInterval(timer);sel(Math.min(cur+1,4));}
+  if(e.key==='ArrowLeft'){clearInterval(timer);sel(Math.max(cur-1,0));}
+});
+document.getElementById('phr').addEventListener('click',()=>clearInterval(timer));
+
+function go(){timer=setInterval(()=>sel((cur+1)%5),5500);}
+go(); sel(0);
+
+// Scroll reveal
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+// Counters
+function anim(el){
+  const t=parseInt(el.dataset.target),sf=el.dataset.suf||'';
+  let s=null;
+  const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1200,1);el.textContent=Math.floor(p*p*t)+sf;if(p<1)requestAnimationFrame(step);else el.textContent=t+sf;};
+  requestAnimationFrame(step);
+}
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.target.dataset.target){anim(e.target);cio.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>cio.observe(el));
+
+document.querySelectorAll('.pill').forEach(p=>{
+  p.addEventListener('click',function(){document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));this.classList.add('on');});
+});
+
+// Functional nav pills with scroll + active state tracking
+function navTo(sectionId, clickedPill) {
+  // Update active pill
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+  clickedPill.classList.add('on');
+  // Scroll to top for inicio, otherwise scroll to section
+  if (sectionId === 'inicio') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      const offset = 70;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+}
+
+// Auto-update active pill on scroll
+const sections = [
+  { id: 'inicio',   pill: 0 },
+  { id: 'fases',    pill: 1 },
+  { id: 'cmp',      pill: 2 },
+  { id: 'adopcion', pill: 3 },
+];
+const pills = document.querySelectorAll('.pill');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.pageYOffset + 100;
+  let active = 0;
+  sections.forEach((sec, i) => {
+    const el = document.getElementById(sec.id);
+    if (el && el.offsetTop <= scrollY) active = i;
+  });
+  pills.forEach((p, i) => p.classList.toggle('on', i === active));
+}, { passive: true });
+
+</script>
+</body>
+</html>
